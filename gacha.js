@@ -23,13 +23,13 @@
   let webMode = false;
   function applyWebCopy() {
     const tag = document.querySelector('.hero .tag');
-    if (tag) tag.innerHTML = '<span class="tag-dot"></span>六只小家伙 · 抽到就住在页面里';
+    if (tag) tag.innerHTML = '<span class="tag-dot"></span>六只小家伙 · 今天可以领走一只';
     const sub = document.querySelector('.hero .sub');
-    if (sub) sub.textContent = '五只普通款、一位隐藏款奶蛙。抽中的那只不会消失——它会直接站在这页面上，你拖它、点它、敲键盘吓它，它都会立刻回应。';
+    if (sub) sub.textContent = '六只小家伙都在这儿等着，今天可以领走一只。它会留在这一页上陪你——你拖它、点它、敲键盘吓它，它都会立刻理你。';
     const hint = document.getElementById('drawHint');
-    if (hint) hint.textContent = '一次一只，抽出新的就换掉旧的，页面里始终只陪着一只';
+    if (hint) hint.textContent = '一次领一只，新的来了，旧的那只自己回去';
     const note = document.querySelector('.how .pool-note');
-    if (note) note.textContent = '关掉网页它就回去了';
+    if (note) note.textContent = '关掉网页，它就自己溜达去了';
     const ul = document.querySelector('.how ul');
     if (ul) ul.innerHTML = `
       <li><b>刚抽到</b>直接站在这页面上，拖它到哪儿都行</li>
@@ -676,7 +676,7 @@
       card.innerHTML = `
         <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
         <span class="name">${p.name}</span>
-        <span class="rate">${p.rate}%</span>`;
+        <span class="rate">${got ? '跟你回过家' : (p.hidden ? '据说很少露面' : '还没见过')}</span>`;
       grid.appendChild(card);
     });
   }
@@ -684,11 +684,11 @@
   function renderHistory() {
     drawCount.textContent = store.count;
     if (!store.log.length) {
-      historyList.innerHTML = '<p class="empty">点上面的按钮，抽第一只。</p>';
-      historyNote.textContent = '还没有抽过';
+      historyList.innerHTML = '<p class="empty">还没有谁来过，点上面那颗按钮叫一只出来。</p>';
+      historyNote.textContent = '还没有谁来过';
       return;
     }
-    historyNote.textContent = `共 ${store.log.length} 条`;
+    historyNote.textContent = `已经有 ${store.log.length} 位来过`;
     historyList.innerHTML = store.log.slice(0, 24).map(id => {
       const p = PETS.find(x => x.id === id) || PETS[0];
       return `<span class="chip${p.hidden ? ' gold' : ''}"><img src="${p.img}" alt="">${p.name}</span>`;
@@ -742,7 +742,7 @@
     }
     drawBtn.disabled = true;
     overlay.hidden = false;
-    overlayText.textContent = '正在拆盒…';
+    overlayText.textContent = '正在把小家伙叫出来…';
 
     setTimeout(() => {
       const pet = roll();
@@ -754,7 +754,7 @@
       ensurePet(pet);
       save(true);
 
-      overlayText.textContent = pet.hidden ? '隐藏款！' : '抽到了：' + pet.name;
+      overlayText.textContent = pet.hidden ? '它悄悄出现了…' : '这次' + pet.name + '和你回家啦~';
       lastMouseMove = Date.now();
       setTimeout(() => {
         overlay.hidden = true;
@@ -762,8 +762,8 @@
         renderGrid();
         renderHistory();
         toast(pet.hidden
-          ? (webMode ? `隐藏款「${pet.name}」跳到你眼前了` : `隐藏款「${pet.name}」已经住到你桌面上了`)
-          : (webMode ? `「${pet.name}」跳到你眼前了，拖一下它试试` : `「${pet.name}」已经住到你桌面上了`));
+          ? (webMode ? `${pet.name}平时很少露面，这次跟你走啦~` : `${pet.name}平时很少露面，这次住到你桌面上了`)
+          : (webMode ? `${pet.name}跟你回家啦，拖一下它试试` : `${pet.name}跟你回家啦，去桌面右下角看看`));
       }, 280);
     }, 180);
   }
@@ -777,7 +777,7 @@
     save();
     renderGrid();
     renderHistory();
-    toast(webMode ? '页面和记录都清空了' : '桌面和记录都清空了');
+    toast(webMode ? '它们都各回各家了' : '桌面收拾干净了，它们都回去了');
   });
 
   /* ---------------- 恢复上次的宠物（只留最近一只） ---------------- */

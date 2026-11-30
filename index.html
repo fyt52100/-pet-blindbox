@@ -16,48 +16,48 @@
       <span>桌面宠物盲盒</span>
     </a>
     <div class="nav-right">
-      <span class="counter">已抽 <b id="drawCount">0</b> 次</span>
-      <button id="resetBtn" class="ghost-btn">重置</button>
+      <span class="counter">已经领走 <b id="drawCount">0</b> 只</span>
+      <button id="resetBtn" class="ghost-btn">放它们回去</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <p class="tag"><span class="tag-dot"></span>六只小家伙 · 抽到就住进你的桌面</p>
+      <p class="tag"><span class="tag-dot"></span>六只小家伙 · 今天可以领走一只</p>
 
       <h1>桌面太安静了？<br><em>领一只小家伙回家</em></h1>
       <svg class="wave" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
         <path d="M2 9 Q 13 2 24 9 T 46 9 T 68 9 T 90 9 T 112 9 T 134 9 T 156 9 T 178 9 T 200 9 T 218 9" />
       </svg>
 
-      <p class="sub">五只普通款、一位隐藏款奶蛙。抽中的那只不会停在网页里——它会直接跳到你的 Windows 桌面上，安安静静待着，你打游戏它睡觉，你敲键盘它捂眼睛。</p>
+      <p class="sub">六只小家伙都在这儿等着，今天可以领走一只。它会直接跳到你的 Windows 桌面上待着——你打游戏它睡觉，你敲键盘它捂眼睛，安安静静的。</p>
 
       <button id="drawBtn" class="draw-btn">
-        <span class="btn-text">抽 盲 盒</span>
+        <span class="btn-text">领 一 只 回 家</span>
       </button>
-      <p id="drawHint" class="draw-hint">一次一只，抽出新的就换掉旧的，桌面上始终只陪着一只</p>
+      <p id="drawHint" class="draw-hint">一次领一只，新的来了，旧的那只自己回去</p>
     </section>
 
     <section class="pool">
       <div class="pool-head">
-        <h2>今晚可能有谁</h2>
-        <span class="pool-note">普通款 18% × 5 · 隐藏款 10%</span>
+        <h2>今天可能会遇到谁</h2>
+        <span class="pool-note">六只都在，遇到谁看缘分</span>
       </div>
       <div id="poolGrid" class="pool-grid"></div>
     </section>
 
     <section class="history">
       <div class="pool-head">
-        <h2>带回家过谁</h2>
-        <span class="pool-note" id="historyNote">还没有抽过</span>
+        <h2>跟你回过家的小家伙</h2>
+        <span class="pool-note" id="historyNote">还没有谁来过</span>
       </div>
-      <div id="historyList" class="history-list"><p class="empty">点上面的按钮，抽第一只。</p></div>
+      <div id="historyList" class="history-list"><p class="empty">还没有谁来过，点上面那颗按钮叫一只出来。</p></div>
     </section>
 
     <section class="how">
       <div class="pool-head">
         <h2>它会做点什么</h2>
-        <span class="pool-note">关掉网页也还在</span>
+        <span class="pool-note">关掉网页，它就自己溜达去了</span>
       </div>
       <ul>
         <li><b>刚抽到</b>直接落到桌面右下角，不用管它</li>
@@ -71,19 +71,19 @@
   </main>
 
   <footer class="footer">
-    <span>桌面宠物盲盒 · 本地运行</span>
-    <span>素材与图片全部保存在本机，不会上传</span>
+    <span>桌面宠物盲盒 · 六只小家伙</span>
+    <span>图片与记录都放在你自己的电脑里，不会传出去</span>
   </footer>
 
   <div id="petStage" class="pet-stage"></div>
 
   <div id="drawOverlay" class="draw-overlay" hidden>
     <div class="box"><span class="box-lid"></span><span class="box-body"></span></div>
-    <p id="drawOverlayText">正在拆盒…</p>
+    <p id="drawOverlayText">正在把小家伙叫出来…</p>
   </div>
 
   <div id="toast" class="toast"></div>
   <script src="sprites/meta.js"></script>
-  <script src="gacha.js?v=13"></script>
+  <script src="gacha.js?v=14"></script>
 </body>
 </html>
