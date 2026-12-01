@@ -78,6 +78,9 @@
 
   // Release 里桌面版包的文件名（换成新包时保持这个名字，网页就不用改代码）
   const KNOWN_ASSET = 'DesktopPet-v1.2.7z';
+  // 只修 bug 用的小补丁（解压后覆盖 resources\app 里的两个 js）
+  const PATCH_ASSET = 'DesktopPet-v1.2-patch.zip';
+  const PATCH_HREF = 'https://github.com/' + (repoSlug() || '') + '/releases/latest/download/' + PATCH_ASSET;
 
   // 永久直链： releases/latest/download/<文件名> ，点了直接在网页里开始下载，不跳 GitHub
   function latestDownloadHref() {
@@ -175,6 +178,7 @@
           ? `<button type="button" class="dl-main">${seen ? '重新下载桌面版' : '下载桌面版（点一下直接下）'}</button>`
           : `<p class="dl-note">桌面版下载地址请向作者索取。</p>`}
         ${seen ? '<button type="button" class="dl-retry">我再试一次</button>' : ''}
+        ${seen && PATCH_HREF ? `<p class="dl-note">已经装过旧版、只想修 bug？<a href="${PATCH_HREF}" target="_blank" rel="noopener">下一份 7 KB 小补丁</a>，覆盖 <b>resources\\app</b> 里那两个文件就行。</p>` : ''}
         <p class="dl-sub">不想装也完全没问题——抽到的小家伙本来就能在这页面上走动、互动。</p>
         <button type="button" class="dl-close">先用网页版</button>
       </div>`;
