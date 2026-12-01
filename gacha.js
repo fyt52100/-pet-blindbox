@@ -77,7 +77,7 @@
   }
 
   // Release 里桌面版包的文件名（换成新包时保持这个名字，网页就不用改代码）
-  const KNOWN_ASSET = 'DesktopPet-v1.1.7z';
+  const KNOWN_ASSET = 'DesktopPet-v1.2.7z';
 
   // 永久直链： releases/latest/download/<文件名> ，点了直接在网页里开始下载，不跳 GitHub
   function latestDownloadHref() {
@@ -239,7 +239,15 @@
         if (label) label.textContent = '已送到桌面 · 点这里请回来';
         toast('它已经住进桌面了，去屏幕右下角看看');
       } else {
-        // 协议没被系统接管，或程序起得比窗口还慢：先放回页面再给提示
+        // 这台电脑之前成功送达过，就别再劝人重新下载了。
+        // 程序已经在跑时换宠物是悄悄替换窗口，浏览器不一定失焦，容易被误判成“没装”。
+        if (readHint('petbox-sent-once')) {
+          a.classList.add('done');
+          if (label) label.textContent = '已送到桌面 · 点这里请回来';
+          toast('已经换过去了，去屏幕右下角看看');
+          return;
+        }
+        // 从没成功送达过、协议也没被系统接管：先放回页面再给提示
         document.body.classList.remove('pet-sent');
         setPagePetVisible(true);
         a.classList.remove('done');

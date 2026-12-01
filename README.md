@@ -79,11 +79,11 @@ python -m http.server 8080
 所以仓库属主只需要做一件事：把桌面版压缩包发布成 Release 附件。
 
 1. 打开仓库 → 右侧 **Releases** → **Draft a new release**
-2. Tag 填 `v1.1`，点 **Create new tag on publish**；Title 填 `桌面宠物盲盒 v1.1`
-3. 页面最下方 **Attach binaries by dropping them here**，把 `DesktopPet-v1.1.7z`（约 99 MB）拖进去，等上传完成
+2. Tag 填 `v1.2`，点 **Create new tag on publish**；Title 填 `桌面宠物盲盒 v1.2`
+3. 页面最下方 **Attach binaries by dropping them here**，把 `DesktopPet-v1.2.7z`（约 99 MB）拖进去，等上传完成
 4. 点 **Publish release**
 
-**附件名不要改**：网页里的下载直链是 `releases/latest/download/DesktopPet-v1.1.7z`，代码里常量 `KNOWN_ASSET` 写的就是这个名字，改名会导致下载 404。
+**附件名不要改**：网页里的下载直链是 `releases/latest/download/DesktopPet-v1.2.7z`，代码里常量 `KNOWN_ASSET` 写的就是这个名字，改名会导致下载 404。
 
 发布后，网页上的下载按钮立刻生效。注意仓库必须是 Public，否则别人点下载会被要求登录。
 
@@ -95,6 +95,8 @@ python -m http.server 8080
 
 ### 2026-12-01
 
+- **换宠物不再要求重新下载**：桌面版已经在运行时，网页点「送到我的桌面」是悄悄替换窗口的，浏览器不会失焦，网页就误判成没装桌面版并弹出重新下载。现在桌面端收到协议后会把桌宠窗口提到最前抢一次焦点，网页也改成：这台电脑只要成功送达过一次，就不再劝人重下。
+- **修复桌面版拖动后变大的问题**：在缩放比例不是 100% 的电脑上（125%/150% 很常见），移动窗口时 Chromium 会按 DPI 重新换算窗口尺寸，导致越拖越大。现在给宠物窗口加了最小尺寸=最大尺寸、监听 resize/move 强制复位、拖动过程中每帧用 setBounds 带固定宽高；渲染层也补了内联样式，避免样式表未加载时图片按原始尺寸铺开。Desktop Pet.exe 无需重装，覆盖 `resources/app/desktop-main.js` 与 `renderer/desktop.js` 即可。
 - **桌面版瘦身，换 7z 发布**：删掉六只角色目录里没被引用的原画和逐帧 PNG（`frames/`、`candidate-raw*` 等，代码只读 `anim/*.gif` 和 `candidate-v2.png`），卡片图重新量化压缩（4.45 MB → 0.19 MB），打包从 zip 换成 7z 的 LZMA2。成品 170.5 MB → 98.8 MB，页面下载地址与提示文案同步改成 `DesktopPet-v1.1.7z`。
 - **去掉角色气泡**：点一下、拎起来、刚领到、久没人理、敲键盘时都不再说话，界面更安静。相关代码与样式已全部删除，只保留 `?demo=<id>` 预览单只。
 - **对外文案全面改写**：去掉"普通款 18%""隐藏款 10%"这类概率数字，换成"这次小黄和你回家啦""还没见过""据说很少露面"，按钮改成「领一只回家」。
