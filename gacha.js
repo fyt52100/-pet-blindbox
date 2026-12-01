@@ -76,9 +76,8 @@
     return slug ? 'https://github.com/' + slug + '/releases/latest' : '';
   }
 
-  // Release 里桌面版包的文件名（GitHub 会把中文名清洗成 04_.-.zip）
-  // 换成新包时保持这个附件名，网页就不用改代码
-  const KNOWN_ASSET = '04_.-.zip';
+  // Release 里桌面版包的文件名（换成新包时保持这个名字，网页就不用改代码）
+  const KNOWN_ASSET = 'DesktopPet-v1.1.7z';
 
   // 永久直链： releases/latest/download/<文件名> ，点了直接在网页里开始下载，不跳 GitHub
   function latestDownloadHref() {
@@ -114,9 +113,12 @@
             if (settled) return;
             settled = true;
             clearTimeout(fallbackTimer);
-            const zips = ((j && j.assets) || []).filter(a => /\.zip$/i.test(a.name || ''));
-            zips.sort((a, b) => (b.size || 0) - (a.size || 0));
-            go(zips.length ? zips[0].browser_download_url : direct);
+            // 优先拿 7z（同体积更小），没有再退回 zip
+            const packs = ((j && j.assets) || []).filter(a => /\.(7z|zip)$/i.test(a.name || ''));
+            const sevens = packs.filter(a => /\.7z$/i.test(a.name || ''));
+            const pool = sevens.length ? sevens : packs;
+            pool.sort((a, b) => (b.size || 0) - (a.size || 0));
+            go(pool.length ? pool[0].browser_download_url : direct);
           })
           .catch(() => {
             if (settled) return;
@@ -168,7 +170,7 @@
         <h3>${seen ? '没检测到桌面版在运行' : '这台电脑还没装桌面版'}</h3>
         <p>${seen
           ? '你之前应该装过了。可能它启动慢了一点，或者被移位、删掉了：先等两三秒再点一次「送到我的桌面」；还是不行就重新下一次。'
-          : '桌面版是 Windows 免安装程序，约 170 MB，解压后双击 <b>Desktop Pet.exe</b> 就能把它放到桌面上。系统要求 Windows 10 / 11（64 位）。'}</p>
+          : '桌面版是 Windows 免安装程序，约 99 MB（7z 压缩包），解压后双击 <b>Desktop Pet.exe</b> 就能把它放到桌面上。Windows 11 可直接双击打开，Windows 10 需要装个 7-Zip 再解压。系统要求 Windows 10 / 11（64 位）。'}</p>
         ${url
           ? `<button type="button" class="dl-main">${seen ? '重新下载桌面版' : '下载桌面版（点一下直接下）'}</button>`
           : `<p class="dl-note">桌面版下载地址请向作者索取。</p>`}

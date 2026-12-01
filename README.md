@@ -79,13 +79,15 @@ python -m http.server 8080
 所以仓库属主只需要做一件事：把桌面版压缩包发布成 Release 附件。
 
 1. 打开仓库 → 右侧 **Releases** → **Draft a new release**
-2. Tag 填 `v1.0`，点 **Create new tag on publish**；Title 填 `桌面宠物盲盒 v1.0`
-3. 页面最下方 **Attach binaries by dropping them here**，把 `04_桌面宠物盲盒-初版.zip`（约 170 MB）拖进去，等上传完成
+2. Tag 填 `v1.1`，点 **Create new tag on publish**；Title 填 `桌面宠物盲盒 v1.1`
+3. 页面最下方 **Attach binaries by dropping them here**，把 `DesktopPet-v1.1.7z`（约 99 MB）拖进去，等上传完成
 4. 点 **Publish release**
+
+**附件名不要改**：网页里的下载直链是 `releases/latest/download/DesktopPet-v1.1.7z`，代码里常量 `KNOWN_ASSET` 写的就是这个名字，改名会导致下载 404。
 
 发布后，网页上的下载按钮立刻生效。注意仓库必须是 Public，否则别人点下载会被要求登录。
 
-对方下载解压后双击 `Desktop Pet.exe`；首次运行 Windows 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。
+对方下载后用 7-Zip（Windows 11 可直接双击）解压，双击 `Desktop Pet.exe`；首次运行 Windows 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」即可。
 
 ## 八、更新记录
 
@@ -93,6 +95,7 @@ python -m http.server 8080
 
 ### 2026-12-01
 
+- **桌面版瘦身，换 7z 发布**：删掉六只角色目录里没被引用的原画和逐帧 PNG（`frames/`、`candidate-raw*` 等，代码只读 `anim/*.gif` 和 `candidate-v2.png`），卡片图重新量化压缩（4.45 MB → 0.19 MB），打包从 zip 换成 7z 的 LZMA2。成品 170.5 MB → 98.8 MB，页面下载地址与提示文案同步改成 `DesktopPet-v1.1.7z`。
 - **去掉角色气泡**：点一下、拎起来、刚领到、久没人理、敲键盘时都不再说话，界面更安静。相关代码与样式已全部删除，只保留 `?demo=<id>` 预览单只。
 - **对外文案全面改写**：去掉"普通款 18%""隐藏款 10%"这类概率数字，换成"这次小黄和你回家啦""还没见过""据说很少露面"，按钮改成「领一只回家」。
 - **整理仓库**：删掉根目录 25 个重复的精灵图副本与 `meta.js` / `meta.json`（页面实际引用的是 `sprites/` 里那份），根目录只留页面与素材。
