@@ -615,44 +615,6 @@ body.pet-sent .pet {
 }
 .pet:hover .pet-tag { opacity: 1; }
 
-/* ── 说话气泡（默认挂在左上方，尾巴指向小家伙） ── */
-.pet-bubble {
-  position: absolute;
-  right: calc(100% - 10px); bottom: calc(100% - 12px);
-  transform: translate(6px, 8px);
-  width: max-content; max-width: 178px;
-  padding: 7px 11px 8px;
-  background: #fffdf8; color: #4a3a2e;
-  border: 1.5px solid #f2cdb0; border-radius: 12px;
-  font-size: 12px; line-height: 1.5; letter-spacing: 0.02em;
-  text-align: center; white-space: pre-wrap; word-break: break-word;
-  box-shadow: 0 4px 12px rgba(150, 108, 60, 0.16);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-  z-index: 5;
-}
-.pet-bubble::after {
-  content: ""; position: absolute; right: 11px; bottom: -6px;
-  width: 10px; height: 10px; transform: rotate(45deg);
-  background: #fffdf8;
-  border-right: 1.5px solid #f2cdb0; border-bottom: 1.5px solid #f2cdb0;
-}
-.pet-bubble.on { opacity: 1; transform: translate(0, 0); }
-
-/* 贴着左边缘时翻到右上角，免得跑出屏幕 */
-.pet-bubble.flip { right: auto; left: calc(100% - 10px); transform: translate(-6px, 8px); }
-.pet-bubble.flip.on { transform: translate(0, 0); }
-.pet-bubble.flip::after { right: auto; left: 11px; }
-
-/* 贴着屏幕顶端时，改挂到脚下 */
-.pet-bubble.below { bottom: auto; top: calc(100% - 12px); transform: translate(6px, -8px); }
-.pet-bubble.below.on { transform: translate(0, 0); }
-.pet-bubble.below::after {
-  bottom: auto; top: -6px;
-  border: none;
-  border-left: 1.5px solid #f2cdb0; border-top: 1.5px solid #f2cdb0;
-}
-
 /* ── 拆盒遮罩 ── */
 .draw-overlay {
   position: fixed;

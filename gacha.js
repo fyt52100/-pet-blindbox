@@ -19,92 +19,6 @@
 
   const ACTIONS = ['idle', 'laugh', 'sleep', 'cover'];
 
-  /* ---------------- 台词 ----------------
-     click  点一下
-     drag   被拎起来放下
-     arrive 刚领到的那一刻
-     奶蛙暂时只有前 5 句，其余先复用，等作者补 */
-  const LINES = {
-    'capybara-lulu': {
-      click: [
-        '我先睡这儿了，你忙你的。',
-        '别急呀，先躺一会儿。',
-        '你也来泡一下嘛。',
-        '草草好吃，分你一口。',
-        '我刚刚……是不是睡着了。',
-        '慢慢来，来得及的。'
-      ],
-      drag: ['哎，轻点放我嘛。', '这个高度我懒得动的。'],
-      arrive: ['那我先在这儿躺一下下。']
-    },
-    'silly-bird': {
-      click: [
-        '别票我，我是好人。',
-        '我只是一个母亲呀。',
-        '我在做任务，真的。',
-        '刚才那具……不是我。',
-        '我看见他钻管道了。',
-        '谁舍得票一只呆呆的鸟。'
-      ],
-      drag: ['等一下，我任务还没做完。', '放我下来，我要去开会。'],
-      arrive: ['我先去做任务，你别跟着我。']
-    },
-    'calico': {
-      click: [
-        '鱼鱼是我的，不许看。',
-        '摸一下下，就一下下。',
-        '我没有困，我只是闭眼睛。',
-        '叫我干嘛呀，人家正好路过。',
-        '这里……勉强算舒服吧。',
-        '喵。就这样啦。'
-      ],
-      drag: ['放我下来嘛，我自己会走。', '抓稳一点点哦。'],
-      arrive: ['那、那就先在你这儿住啦。']
-    },
-    'komaniqi': {
-      click: [
-        '看这边，光正好打在我脸上。',
-        '我今天也很上镜，谢谢。',
-        '别拍侧脸，会糊。',
-        '你键盘敲这么响，是给我打拍子吗。',
-        '我美，我也努力，你嫉妒。',
-        '掌声呢？掌声！'
-      ],
-      drag: ['发型！我的发型！！', '这张必须重拍，重拍！'],
-      arrive: ['给我留个正对光的位置，别挡光。']
-    },
-    'little-yellow': {
-      click: [
-        '嘿，你回来啦。',
-        '小红说你昨天没来。',
-        '我和小红在等你呢。',
-        '小红让我问你要吃的。',
-        '触角碰到，算打招呼哦。',
-        '今天也要一起，还有小红。'
-      ],
-      drag: ['哇——飞起来了。', '小红快看，我飞起来了。'],
-      arrive: ['这次小黄和你回家啦，小红会羡慕的。']
-    },
-    'naiva': {
-      click: [
-        '没空忧伤',
-        '安迪',
-        '嘎嘎滴啦虾',
-        '微微一笑很纳尼',
-        '呼叫奶家人'
-      ],
-      drag: ['呼叫奶家人，放我下来。', '嘎嘎滴啦虾。'],
-      arrive: ['呼叫奶家人，我先到了。']
-    }
-  };
-
-  // 不分角色的通用话
-  const GENERIC = {
-    idle: ['我先眯一会儿。', '（打了个哈欠）', '你还在吗？'],
-    key: ['太吵啦，我捂一下耳朵。', '轻点敲，我疼。'],
-    repeat: ['别连按，我会晕。', '嗯？还有事吗。']
-  };
-
   // 纯网页模式：没有桌面程序时，小家伙就站在网页上
   let webMode = false;
   function applyWebCopy() {
@@ -471,42 +385,6 @@
     return `${ASSET_BASE}characters/${id}/anim/${ANIM_FILE[act]}.gif`;
   }
 
-  /* ---------------- 说话气泡 ---------------- */
-  const sayMemo = new WeakMap();
-  let lastSayAt = 0;
-  let tapBurst = 0;
-  let tapBurstTimer = null;
-
-  function say(inst, kind) {
-    if (!inst || !inst.node) return;
-    const bag = LINES[inst.pet.id] || {};
-    let pool = bag[kind];
-    if (!pool || !pool.length) pool = GENERIC[kind] || [];
-    if (!pool.length) return;
-
-    const memo = sayMemo.get(inst) || { last: -1 };
-    let i = Math.floor(Math.random() * pool.length);
-    if (pool.length > 1 && i === memo.last) i = (i + 1) % pool.length;
-    memo.last = i;
-    sayMemo.set(inst, memo);
-
-    let b = inst.bubble;
-    if (!b) {
-      b = document.createElement('div');
-      b.className = 'pet-bubble';
-      inst.node.appendChild(b);
-      inst.bubble = b;
-    }
-    b.textContent = pool[i];
-    // 气泡默认挂左上方；贴左边缘就翻到右上，贴顶端就挂到脚下
-    b.classList.toggle('flip', inst.x < 190);
-    b.classList.toggle('below', inst.y < 110);
-    b.classList.add('on');
-    clearTimeout(inst.bubbleTimer);
-    inst.bubbleTimer = setTimeout(() => b.classList.remove('on'), 2400);
-    lastSayAt = Date.now();
-  }
-
   /* ---------------- 单只宠物 ---------------- */
   function createPet(pet, x, y) {
     const node = document.createElement('div');
@@ -667,7 +545,6 @@
       inst.node.classList.remove('dragging');
       save();
       if (!moved) tapPet(inst);
-      else if (dx + dy > 24) say(inst, 'drag');
     });
 
     inst.node.addEventListener('pointercancel', () => {
@@ -683,12 +560,6 @@
     setFrame(inst, 'laugh');
     // 若此刻整体处于睡觉/蒙眼，短暂结束后再回来
     if (anyKey) inst.laughUntil = 0;
-
-    // 连点三下会被嫌烦
-    tapBurst += 1;
-    clearTimeout(tapBurstTimer);
-    tapBurstTimer = setTimeout(() => { tapBurst = 0; }, 1500);
-    say(inst, tapBurst >= 3 ? 'repeat' : 'click');
   }
 
   /* ---------------- 全局状态 ---------------- */
@@ -709,15 +580,6 @@
     });
   }
   setInterval(tick, 120);
-
-  // 长时间没人理它，自己念一句
-  setInterval(() => {
-    const inst = instances[0];
-    if (!inst || dragging || anyKey) return;
-    if (Date.now() - lastMouseMove < 20000) return;
-    if (Date.now() - lastSayAt < 26000) return;
-    say(inst, 'idle');
-  }, 4000);
 
   /* ---------- 网页模式：精灵图逐帧播放 ---------- */
   let lastTs = performance.now();
@@ -781,11 +643,6 @@
     anyKey = true;
     lastMouseMove = Date.now();
     clearTimeout(keyTimer);
-
-    // 打字时偶尔抱怨一句，别一直刷
-    if (instances[0] && Date.now() - lastSayAt > 12000 && Math.random() < 0.35) {
-      say(instances[0], 'key');
-    }
   });
 
   window.addEventListener('keyup', () => {
@@ -906,8 +763,6 @@
         drawBtn.disabled = false;
         renderGrid();
         renderHistory();
-        // 到家的第一句，只在这时说一次
-        if (instances[0]) say(instances[0], 'arrive');
         toast(pet.hidden
           ? (webMode ? `${pet.name}平时很少露面，这次跟你走啦~` : `${pet.name}平时很少露面，这次住到你桌面上了`)
           : (webMode ? `${pet.name}跟你回家啦，拖一下它试试` : `${pet.name}跟你回家啦，去桌面右下角看看`));
@@ -989,24 +844,13 @@
   })();
 
   // ?demo=<id>：见上方 demoId，这里只负责摆出来
-  const sayParam = new URLSearchParams(location.search).get('say');
   if (demoId) {
     const demoPet = PETS.find(p => p.id === demoId);
     if (demoPet) {
       clearPets();
-      // 带 ?say= 时摆到中间，方便截图看气泡，不然会被右边裁掉
-      const pos = sayParam
-        ? { x: Math.round(window.innerWidth / 2 - PET_W / 2), y: Math.round(window.innerHeight * 0.58) }
-        : spawnPosition();
+      const pos = spawnPosition();
       createPet(demoPet, pos.x, pos.y);
     }
-  }
-
-  // ?say=click|drag|arrive：预览用，让那只说一句（正常访问不受影响）
-  if (sayParam && instances[0]) {
-    const KINDS = ['click', 'drag', 'arrive', 'idle', 'key', 'repeat'];
-    const kind = KINDS.indexOf(sayParam) >= 0 ? sayParam : 'click';
-    setTimeout(() => say(instances[0], kind), 500);
   }
 
   lastMouseMove = Date.now();
